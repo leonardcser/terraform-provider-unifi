@@ -311,6 +311,7 @@ func (p *unifiProvider) Resources(ctx context.Context) []func() resource.Resourc
 		NewPowerSupervisorResource,
 		NewRadiusProfileResource,
 		NewSettingResource,
+		NewSettingChannelAIResource,
 		NewSettingEtherLightingResource,
 		NewSettingLocaleResource,
 		NewSettingWifiSpeedResource,
