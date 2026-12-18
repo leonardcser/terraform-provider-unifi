@@ -419,7 +419,7 @@ func (r *clientResource) Create(
 
 		// MAC in use, just absorb the existing client
 		mac := plan.MAC.ValueString()
-		existingClient, err := r.client.GetClientByMAC(ctx, site, mac)
+		existingClient, err := r.client.GetClientByMAC(ctx, site, strings.ToLower(mac))
 		if err != nil {
 			resp.Diagnostics.AddError(
 				"Error Getting Existing Client",
@@ -530,7 +530,7 @@ func (r *clientResource) Read(
 	} else {
 		// No ID in state - this is during import, use MAC
 		tflog.Debug(ctx, "Reading client by MAC (import scenario)", map[string]any{"mac": mac})
-		client, err = r.client.GetClientByMAC(ctx, site, mac)
+		client, err = r.client.GetClientByMAC(ctx, site, strings.ToLower(mac))
 		if err != nil {
 			if _, ok := err.(*unifi.NotFoundError); ok {
 				// Client doesn't exist yet - create it during import
@@ -999,7 +999,7 @@ func (r *clientResource) reconcileCreatedClient(
 	var diags diag.Diagnostics
 
 	if currentClient == nil || currentClient.ID == "" {
-		existingClient, err := r.client.GetClientByMAC(ctx, site, plannedClient.MAC)
+		existingClient, err := r.client.GetClientByMAC(ctx, site, strings.ToLower(plannedClient.MAC))
 		if err != nil {
 			diags.AddError(
 				"Error Reading Created Client",
